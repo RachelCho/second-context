@@ -2311,3 +2311,6 @@ html[lang="ko"] .pr-card-desc{word-break:keep-all}
 .form-privacy a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 .pr-intro{max-width:var(--measure,720px);margin-top:var(--s4);font-size:var(--fs-body);line-height:var(--lh-body)}
 .pr-intro + .pr-facts{margin-top:var(--s5)}
+
+/* 예약 안내 첫 화면의 변경·취소·노쇼 요약(2026-12-09) */
+.pr-policy-key{max-width:var(--measure,720px);margin-top:var(--s4);padding:var(--s3) var(--s4);border-left:3px solid #A83E20;background:#F6F6F4;color:#000;font-size:var(--fs-body);line-height:var(--lh-body)}

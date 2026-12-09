@@ -1243,20 +1243,21 @@ PRICING_PAGES = [
     ('자료와 범위 확정 후 약 1~2주, 결과 설명 통화 60분', 'About 1–2 weeks after materials and scope are confirmed, plus a 60-minute walkthrough call'),
     ('결과물 전달', 'Deliverables'),
     # 예약·취소·자료 처리 안내 일반 문구(2026-12-09: 확정 필요 표시 제거)
+    ('<strong>일정 변경과 취소는 세션 시작 48시간 전까지 가능하며, 그때 취소하시면 전액 환불합니다. 48시간이 남지 않은 취소, 당일 취소, 노쇼(연락 없이 불참)는 환불되지 않습니다.</strong>', '<strong>You can reschedule or cancel up to 48 hours before your session, with a full refund for cancellations. Cancellations with less than 48 hours’ notice, last-minute cancellations, and no-shows aren’t refunded.</strong>'),
     ('Second Context 상담·리뷰의 예약 방법, 결제, 일정 변경·취소·환불, 자료 공유와 처리 안내.', 'How booking, payment, rescheduling, cancellation, refunds, and shared materials work for Second Context calls and reviews.'),
     ('상담과 리뷰를 신청하기 전에 예약, 결제, 일정 변경·취소, 자료 처리 방식을 확인해 주세요. 궁금한 점은 결제 전에 언제든 문의해 주세요.', 'Please review how booking, payment, rescheduling, cancellation, and materials work before you apply. If anything is unclear, ask us before you pay.'),
     ('<dt>일정 변경</dt>', '<dt>Rescheduling</dt>'),
     ('일정 변경은 세션 시작 48시간 전까지 이메일로 요청해 주세요. 다른 일정을 함께 정합니다. 48시간이 남지 않은 때에는 일정을 바꿀 수 없습니다.', 'To reschedule, email us at least 48 hours before the session starts and we’ll find another time together. Sessions can’t be rescheduled with less than 48 hours’ notice.'),
     ('<dt>취소와 환불</dt>', '<dt>Cancellation and refunds</dt>'),
-    ('세션 시작 48시간 전까지 취소하시면 결제 금액을 전액 환불합니다. 48시간이 남지 않은 때의 취소는 환불되지 않습니다. 스프린트는 합의한 범위와 진행한 작업을 바탕으로 개별 안내드립니다.', 'Cancel at least 48 hours before the session starts for a full refund. Cancellations with less than 48 hours’ notice aren’t refunded. For sprints, we’ll explain the options based on the agreed scope and the work already done.'),
-    ('<dt>예약 시간에 참석하지 못한 경우</dt>', '<dt>If you miss the session</dt>'),
-    ('연락 없이 참석하지 못하신 경우에는 환불되지 않습니다.', 'Sessions missed without notice aren’t refunded.'),
+    ('세션 시작 48시간 전까지 취소하시면 결제 금액을 전액 환불합니다. 48시간이 남지 않은 취소와 당일 취소는 환불되지 않습니다. 스프린트는 합의한 범위와 진행한 작업을 바탕으로 개별 안내드립니다.', 'Cancel at least 48 hours before the session starts for a full refund. Cancellations with less than 48 hours’ notice, including last-minute cancellations, aren’t refunded. For sprints, we’ll explain the options based on the agreed scope and the work already done.'),
+    ('<dt>노쇼(불참)</dt>', '<dt>No-shows</dt>'),
+    ('연락 없이 세션에 참석하지 않으신 경우(노쇼)에는 환불되지 않습니다.', 'If you miss the session without notice (a no-show), it isn’t refunded.'),
     ('<dt>연락처</dt>', '<dt>Contact</dt>'),
     ('세션 녹화는 기본 제공에 포함되지 않습니다. 녹화가 필요하면 세션 전에 요청해 주세요.', 'Session recording isn’t included by default. If you need a recording, ask before the session.'),
     ('공유받은 자료는 상담과 결과물 작성에만 씁니다. 작업이 끝난 뒤 요청하시면 지체 없이 삭제합니다. 개인정보는 <a href="second-context-privacy.html">개인정보처리방침</a>에 따라 처리합니다.', 'We use shared materials only for the session and your deliverables, and delete them promptly on request once the work is done. Personal information is handled as described in our <a href="second-context-privacy.html">Privacy Policy</a>.'),
     ('고객 자료와 결과물을 홍보나 포트폴리오에 쓸 권한은 자동으로 생기지 않습니다. 사용하려면 먼저 서면으로 동의를 받습니다.', 'No permission to use your materials or deliverables in marketing or a portfolio is granted automatically. We ask for your written consent first.'),
     ('통화 후 2영업일 이내 서면 요약', 'A written summary within 2 business days after the call'),
-    ('일정 변경과 취소는 세션 시작 48시간 전까지 가능하며, 그 전에 취소하시면 전액 환불합니다. 48시간이 남지 않은 때의 취소와 불참은 환불되지 않습니다. 자세한 내용은 <a href="second-context-booking-policy.html">예약·취소·자료 처리 안내</a>를 확인해 주세요.', 'You can reschedule or cancel up to 48 hours before the session starts, with a full refund for cancellations. Cancellations and no-shows with less than 48 hours’ notice aren’t refunded. See <a href="second-context-booking-policy.html">Booking, cancellation, and materials</a> for details.'),
+    ('일정 변경과 취소는 세션 시작 48시간 전까지 가능하며, 그 전에 취소하시면 전액 환불합니다. 48시간이 남지 않은 취소, 당일 취소, 노쇼(연락 없이 불참)는 환불되지 않습니다. 자세한 내용은 <a href="second-context-booking-policy.html">예약·취소·자료 처리 안내</a>를 확인해 주세요.', 'You can reschedule or cancel up to 48 hours before the session starts, with a full refund for cancellations. Cancellations with less than 48 hours’ notice, last-minute cancellations, and no-shows aren’t refunded. See <a href="second-context-booking-policy.html">Booking, cancellation, and materials</a> for details.'),
 ]
 
 # 문의 폼 문의 유형·상담 언어, 홈·Approach·사례의 서비스·가격 링크(2026-11-16)
