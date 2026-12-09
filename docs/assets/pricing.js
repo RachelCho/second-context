@@ -1,7 +1,8 @@
 /* 서비스·가격 상세 슬라이더(2026-11-18). 네 상품 패널을 가로 스크롤(scroll-snap)로 넘기고,
    번호 버튼·이전/다음·진행 막대로 현재 위치를 보여 준다. 스크롤 위치에 따라 가운데 패널을 강조(.is-active).
    JS 없음: 버튼 없이 가로 스크롤만 된다. 움직임 줄이기: 부드러운 스크롤·확대 전환 없이 바로 이동.
-   #consult·#review·#sprint·#project 주소(다른 페이지 링크, 요약 카드)는 해당 패널로 연다 */
+   #consult·#review·#sprint·#project 주소(다른 페이지 링크, 요약 카드)는 해당 패널로 연다
+   2026-12-09: Swiper(assets/sc-swiper.js의 window.scSwiper)로 넘긴다. Swiper를 불러오지 못하면 아래 가로 스크롤 방식 그대로 */
 (function () {
   var track = document.querySelector('[data-slider]');
   var nav = document.querySelector('[data-slider-nav]');
@@ -44,19 +45,49 @@
     setActive(best);
   }
 
-  function go(i, instant) {
+  var go = function (i, instant) {
     i = Math.max(0, Math.min(panels.length - 1, i));
     track.scrollTo({ left: offsetOf(i), behavior: reduce || instant ? 'auto' : 'smooth' });
     setActive(i);
+  };
+
+  var sw = null;
+  // Swiper 모드: 패널을 .swiper-wrapper로 감싸고, 번호 버튼·화살표·진행 막대를 Swiper에 연결
+  function useSwiper(S) {
+    var wrap = document.createElement('div');
+    wrap.className = 'swiper-wrapper';
+    panels.forEach(function (p) { p.classList.add('swiper-slide'); wrap.appendChild(p); });
+    track.appendChild(wrap);
+    track.classList.add('swiper');
+    var a = window.scSwiper.a11y(track.getAttribute('aria-label'));
+    a.slideLabelMessage = ''; // 패널 이름(aria-labelledby)을 그대로 읽게
+    // Swiper가 만들어지는 중에도 이벤트가 오므로 sw 대신 넘겨받은 인스턴스(s)를 쓴다
+    function state(s) {
+      s = s || sw;
+      if (!s) return;
+      setActive(s.isEnd ? panels.length - 1 : s.activeIndex);
+      if (bar) bar.style.transform = 'scaleX(' + Math.max(0, Math.min(1, s.progress)) + ')';
+    }
+    sw = new S(track, {
+      slidesPerView: 'auto', spaceBetween: 24, speed: reduce ? 0 : 650,
+      grabCursor: true, threshold: 6, a11y: a,
+      on: { slideChange: state, progress: state, reachEnd: state, resize: state }
+    });
+    go = function (i, instant) {
+      i = Math.max(0, Math.min(panels.length - 1, i));
+      sw.slideTo(i, instant || reduce ? 0 : undefined);
+      setActive(i);
+    };
+    state();
   }
 
   var ticking = false;
   track.addEventListener('scroll', function () {
     if (ticking) return;
     ticking = true;
-    window.requestAnimationFrame(function () { ticking = false; sync(); });
+    window.requestAnimationFrame(function () { ticking = false; if (!sw) sync(); });
   }, { passive: true });
-  window.addEventListener('resize', function () { if (current >= 0) go(current, true); });
+  window.addEventListener('resize', function () { if (!sw && current >= 0) go(current, true); });
 
   tabs.forEach(function (t, k) { t.addEventListener('click', function () { go(k); }); });
   prev.addEventListener('click', function () { go(current - 1); });
@@ -92,4 +123,12 @@
 
   if (!openHash(false)) setActive(0);
   sync();
+
+  if (window.scSwiper) {
+    window.scSwiper.load(function (S) {
+      var k = current;
+      useSwiper(S);
+      go(k < 0 ? 0 : k, true);
+    });
+  }
 })();

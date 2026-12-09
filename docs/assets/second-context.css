@@ -938,7 +938,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(-
 /* 홈 섹션(2026-11-10 2차): 선택 이유 · 서비스 · 진행 방식 · 문의 */
 .diff{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--gap-split);margin-top:var(--s7);padding-top:var(--s7);border-top:1px solid var(--line)} /* 위아래 여백을 아래 .why-about(96·96)과 같게 */
 .diff-title{font-size:clamp(26px,2.8vw,40px);line-height:1.15}
-.diff-accent{color:var(--orange)} /* 제목 속 핵심어 브랜드 오렌지 강조 */
+.diff-accent,.brand-accent{color:var(--orange)} /* 제목·문단 속 핵심어 브랜드 오렌지 강조 */
 .sc-dark .diff-lead{color:#CCCCCC} /* 2026-12-09 요청: 본문보다 조금 밝게. 배경 #1B1419 대비 약 11:1 */
 .diff-lead{max-width:32em;margin-top:var(--s3);font-size:17px;line-height:var(--lh-body)}
 .diff-list{list-style:none;border-top:1px solid var(--line)}
@@ -2268,3 +2268,37 @@ html[lang="ko"] .pr-card-desc{word-break:keep-all}
 }
 [data-sprint-pending][hidden],[data-sprint-ready][hidden],[data-sprint-link][hidden]{display:none!important}
 [data-project-pending][hidden],[data-project-ready][hidden],[data-project-link][hidden]{display:none!important}
+
+/* ===== Swiper 슬라이더(2026-12-09, assets/sc-swiper.js) =====
+   사례 카드·Why Us 사진·Approach 가치 카드를 Swiper로 넘긴다. JS·CDN이 없으면 원래 그리드 그대로.
+   컨트롤 = 진행 막대 | 번호(01 / 02) | 이전·다음. 색은 글자색(currentColor)을 따라 밝은·어두운 섹션 모두에 맞춘다 */
+.scs{position:relative}
+.scs .scs-list{display:flex;gap:0;grid-template-columns:none;align-items:stretch;list-style:none}
+.scs .scs-list > .swiper-slide{height:auto;min-width:0}
+.scs-ctrl{display:none}
+.scs.is-ready .scs-ctrl{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:var(--s3);margin-top:var(--s4)}
+.scs.is-locked .scs-ctrl{display:none}
+.scs-progress{position:relative;height:2px;overflow:hidden;border-radius:2px}
+.scs-progress::before{content:"";position:absolute;inset:0;background:currentColor;opacity:.2}
+.scs-progress span{position:absolute;inset:0;background:currentColor;transform-origin:left;transform:scaleX(0);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.scs-count{margin:0;font-size:14px;font-weight:600;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:.04em;white-space:nowrap}
+.scs-arrows{display:flex;gap:var(--s1)}
+.scs-btn{position:relative;display:grid;place-items:center;width:48px;height:48px;padding:0;border:1px solid currentColor;border-radius:50%;background:transparent;color:inherit;cursor:pointer;transition:opacity .2s ease}
+.scs-btn::before{content:"";position:absolute;inset:0;border-radius:50%;background:currentColor;opacity:0;transition:opacity .2s ease}
+.scs-btn:hover:not(.is-disabled)::before{opacity:.12}
+.scs-btn.is-disabled{opacity:.3;cursor:default}
+.scs-btn:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.scs-prev svg{transform:rotate(180deg)}
+.sc-dark .scs-ctrl{color:#fff}
+.sc-dark .sc-light .scs-ctrl{color:#000}
+/* 사례 카드: 넓은 화면은 4:3으로 낮춰 한 장이 화면을 다 차지하지 않게(767px 이하는 원래 4:5) */
+@media(min-width:768px){.scs--cards .story-card{aspect-ratio:4/3}}
+/* Why Us 사진: 한 장씩 크게 페이드 */
+.scs--photos .pp-item{border-radius:var(--radius-card)}
+@media(min-width:768px){.scs--photos .pp-item img{aspect-ratio:16/9}}
+.scs--photos .pp-item:hover img{transform:none}
+/* 서비스·가격 상세: assets/pricing.js가 Swiper로 바꾸면 가로 스크롤 대신 Swiper가 넘긴다 */
+.pr-track.swiper{display:block;overflow:hidden;scroll-snap-type:none}
+.pr-track.swiper > .swiper-wrapper{align-items:flex-start}
+.pr-track.swiper .pr-panel{width:min(86%, 980px);flex-shrink:0}
+@media(prefers-reduced-motion:reduce){.scs-progress span{transition:none}}
