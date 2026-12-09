@@ -91,10 +91,37 @@ def footer_lang(page, cur):
     return lang_nav(page, cur).replace('<nav class="lang"', '<nav class="lang lang-footer"', 1).replace('\n    ', '\n      ').replace('    <nav', '      <nav', 1)
 
 
+GTM_ID = "GTM-MMWQK85D"
+GTM_HEAD = ("<!-- Google Tag Manager -->\n"
+            "<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':\n"
+            "new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],\n"
+            "j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=\n"
+            "'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);\n"
+            f"}})(window,document,'script','dataLayer','{GTM_ID}');</script>\n"
+            "<!-- End Google Tag Manager -->\n")
+GTM_BODY = ("<!-- Google Tag Manager (noscript) -->\n"
+            f'<noscript><iframe src="https://www.googletagmanager.com/ns.html?id={GTM_ID}"\n'
+            'height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>\n'
+            "<!-- End Google Tag Manager (noscript) -->\n")
+GTM_RE = re.compile(r'<!-- Google Tag Manager( \(noscript\))? -->.*?<!-- End Google Tag Manager( \(noscript\))? -->\n', re.S)
+
+
+def add_gtm(s):
+    """Google Tag Manager(2026-12-09): head 맨 위와 body 시작 직후에 넣는다. 여러 번 실행해도 한 번만 들어간다."""
+    s = GTM_RE.sub("", s)
+    # 문자 인코딩 선언 바로 다음(head 맨 위쪽)
+    anchor = '<meta charset="UTF-8">\n'
+    assert s.count(anchor) == 1
+    s = s.replace(anchor, anchor + GTM_HEAD, 1)
+    m = re.search(r'<body[^>]*>\n', s)
+    assert m
+    return s[:m.end()] + GTM_BODY + s[m.end():]
+
+
 def prep_korean(page):
-    """한국어 원본에 canonical·hreflang·언어 전환만 추가한다. 본문은 건드리지 않는다."""
+    """한국어 원본에 canonical·hreflang·언어 전환·GTM만 추가한다. 본문은 건드리지 않는다."""
     p = os.path.join(R, page)
-    s = open(p, encoding="utf-8").read()
+    s = add_gtm(open(p, encoding="utf-8").read())
     s = re.sub(r'<link rel="canonical"[^>]*>\n(<link rel="alternate"[^>]*>\n)*', "", s)
     s = add_og(page, "ko", OG_RE.sub("", s))
     s = s.replace('<script src="assets/lang.js"></script>\n', '')
@@ -1298,3 +1325,9 @@ for page in PAGES:
     os.makedirs(os.path.join(R, 'en'), exist_ok=True)
     open(os.path.join(R, 'en', page), 'w', encoding='utf-8').write(e)
     print('built en/' + page)
+
+# 404.html은 이 저장소에서 직접 관리하지만 GTM은 다른 페이지와 같게 넣는다
+p404 = os.path.join(R, '404.html')
+if os.path.exists(p404):
+    s404 = add_gtm(open(p404, encoding='utf-8').read())
+    open(p404, 'w', encoding='utf-8').write(s404)
