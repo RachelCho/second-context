@@ -12,6 +12,9 @@ CASES = ["second-context-case-healthcare.html", "second-context-case-monitoring.
 # 서비스·가격 / 60분 리뷰 / 예약·자료 안내(2026-11-18 운영 반영). 번역은 PRICING_PAGES + PRICING_EXTRA(있는 문구만 적용)
 PRICING = ["second-context-services.html", "second-context-ux-review.html", "second-context-booking-policy.html"]
 PAGES += PRICING
+# 개인정보처리방침(2026-12-09, my-portfolio에서 옮김). 번역은 PRIVACY_PAGES(이 페이지만) + PRIVACY_EXTRA(문의 폼 안내·푸터 링크, 모든 페이지)
+PRIVACY = ["second-context-privacy.html"]
+PAGES += PRIVACY
 PAGES += CASES
 
 
@@ -35,7 +38,7 @@ def head_links(page):
 OG_IMAGE = {PAGES[0]: "home", PAGES[1]: "approach", PAGES[2]: "contact", PAGES[3]: "home", PAGES[4]: "work"}
 OG_IMAGE.update({c: "work" for c in CASES})
 OG_IMAGE["second-context-case-ogs.html"] = "ogs"  # 공개 사례: 바둑판 OG 이미지
-OG_IMAGE.update({p: "home" for p in PRICING})
+OG_IMAGE.update({p: "home" for p in PRICING + PRIVACY})
 OG_RE = re.compile(r'(<meta (?:property="og:|name="twitter:)[^>]*>\n)+')
 DESC_RE = re.compile(r'<meta name="description" content="[^"]*">\n')
 
@@ -1262,6 +1265,62 @@ PRICING_EXTRA = [
     ('60분 집중 UX 리뷰 · US$200', '60-minute focused UX review · US$200'),
 ]
 
+# 개인정보처리방침(2026-12-09). PRIVACY_PAGES는 처리방침 페이지에만, PRIVACY_EXTRA(문의 폼 안내·푸터 링크)는 모든 페이지에 적용
+PRIVACY_PAGES = [
+    ("second-context.com을 방문하거나 문의·예약·결제할 때 어떤 정보를 왜 처리하는지 안내합니다.", "How second-context.com handles your information when you visit, send an inquiry, book a call, or pay."),
+    ("시행일: 2026년 12월 9일", "Effective date: December 9, 2026"),
+    ("<dt>문의 폼</dt>", "<dt>Inquiry form</dt>"),
+    ("이름, 이메일, 회사 또는 제품명(선택), 제품 URL(선택), 문의 유형, 상담 진행 언어, 문의 내용, 보낸 페이지의 언어. 문의를 확인하고 답변하며, 상담 범위와 견적을 안내하는 데 씁니다.", "Name, email, company or product name (optional), product URL (optional), inquiry type, consultation language, message, and the language of the page you sent it from. Used to read and reply to your inquiry and to discuss scope or a quote."),
+    ("<dt>뉴스레터</dt>", "<dt>Newsletter</dt>"),
+    ("이메일. 뉴스레터를 보내는 데만 씁니다.", "Your email address, used only to send the newsletter."),
+    ("<dt>상담 예약</dt>", "<dt>Booking a call</dt>"),
+    ("Calendly 예약 화면에 입력한 정보. 상담 일정을 확정하고 안내하는 데 씁니다.", "What you enter on the Calendly booking page, used to confirm and manage the call."),
+    ("<dt>결제</dt>", "<dt>Payment</dt>"),
+    ("이름, 이메일과 결제 기록. 카드 정보는 Stripe가 처리하며 Second Context는 받지 않습니다. 결제 처리, 영수증, 서비스 제공에 씁니다.", "Name, email, and payment records. Card details are handled by Stripe and never reach Second Context. Used to process payment, send receipts, and deliver the service."),
+    ("<dt>사이트 이용</dt>", "<dt>Using the site</dt>"),
+    ("본 페이지, 클릭과 스크롤, 마우스 움직임, 기기·브라우저 정보, 대략적인 위치(국가·도시), 쿠키 식별자. 방문 통계를 보고 사이트를 개선하는 데 씁니다.", "Pages viewed, clicks and scrolling, mouse movement, device and browser information, approximate location (country and city), and cookie identifiers. Used to understand visits and improve the site."),
+    ("수집하는 정보와 이용 목적", "What we collect and why"),
+    ("Google Tag Manager로 연결합니다. 방문 수와 경로, 문의 완료·상담 예약 클릭·결제 시작 같은 이벤트를 집계합니다. 사용자·이벤트 데이터는 14개월 동안 보관합니다.", "Connected through Google Tag Manager. Measures visits, paths, and events such as completed inquiries, booking clicks, and checkout starts. User and event data is kept for 14 months."),
+    ("클릭·스크롤·마우스 움직임을 히트맵과 세션 재생으로 보여 줍니다. 입력 칸에 적은 내용은 가린 채로 기록합니다.", "Shows clicks, scrolling, and mouse movement as heatmaps and session replays. Text typed into form fields is masked."),
+    ("<dt>쿠키 거부</dt>", "<dt>Refusing cookies</dt>"),
+    ("두 도구는 쿠키 또는 비슷한 기술을 씁니다. 브라우저 설정에서 쿠키를 거부하거나 지울 수 있고, Google Analytics는 <a href=\"https://tools.google.com/dlpage/gaoptout\" target=\"_blank\" rel=\"noopener\">Google 애널리틱스 차단 부가기능<span class=\"sr-only\"> (새 탭에서 열림)</span></a>으로 끌 수 있습니다. 쿠키를 거부해도 사이트는 그대로 쓸 수 있습니다.", "Both tools use cookies or similar technologies. You can block or delete cookies in your browser, and you can turn off Google Analytics with the <a href=\"https://tools.google.com/dlpage/gaoptout\" target=\"_blank\" rel=\"noopener\">Google Analytics opt-out add-on<span class=\"sr-only\"> (새 탭에서 열림)</span></a>. The site works the same if you refuse cookies."),
+    ("<dt>광고·판매</dt>", "<dt>Ads and selling</dt>"),
+    ("이 데이터를 맞춤 광고에 쓰지 않고, 개인정보를 판매하지 않습니다.", "We don’t use this data for targeted advertising, and we don’t sell personal information."),
+    ("방문 분석과 쿠키", "Analytics and cookies"),
+    ("문의 폼 접수와 이메일 전달", "Receiving inquiry forms and forwarding them by email"),
+    ("뉴스레터 구독자 관리와 발송", "Managing and sending the newsletter"),
+    ("<dd>상담 예약</dd>", "<dd>Call booking</dd>"),
+    ("<dd>결제 처리</dd>", "<dd>Payment processing</dd>"),
+    ("방문 분석(Tag Manager, Analytics), 문의 메일 수신(Gmail)", "Analytics (Tag Manager, Analytics) and receiving inquiry email (Gmail)"),
+    ("<dd>사용 행태 분석</dd>", "<dd>Usage analytics</dd>"),
+    ("사이트 호스팅. 접속 기록이 남을 수 있습니다.", "Site hosting, which may keep access logs."),
+    ("아래 서비스가 Second Context를 대신해 정보를 처리합니다. 대부분 미국에 서버가 있어, 한국 등 다른 나라에서 방문한 분의 정보도 사이트를 쓰거나 폼을 보낼 때 네트워크로 미국에 전송되어 저장됩니다. 법에 따른 요청이 있을 때를 빼고, 이 목적 밖에서 다른 곳에 개인정보를 제공하지 않습니다.", "These providers process information on Second Context’s behalf. Most store data in the United States, so information from visitors in Korea and other countries is sent there over the network when you use the site or submit a form. We don’t share personal information with anyone else except where the law requires it."),
+    ("처리를 맡기는 곳과 국외 이전", "Service providers and international transfers"),
+    ("<dt>문의</dt>", "<dt>Inquiries</dt>"),
+    ("답변과 상담에 필요한 동안 보관하고, 더 필요하지 않거나 삭제를 요청하시면 지체 없이 지웁니다.", "Kept while needed to reply and follow up, and deleted promptly once no longer needed or when you ask."),
+    ("구독을 취소하면 바로 발송을 멈추고, 요청하시면 구독 정보를 지웁니다.", "Sending stops as soon as you unsubscribe, and we delete your subscription details on request."),
+    ("<dt>결제 기록</dt>", "<dt>Payment records</dt>"),
+    ("세금·회계 관련 법이 정한 기간 동안 보관합니다.", "Kept as long as tax and accounting laws require."),
+    ("<dt>방문 분석</dt>", "<dt>Analytics</dt>"),
+    ("Google Analytics는 14개월, Microsoft Clarity는 Clarity의 보관 정책을 따릅니다.", "Google Analytics: 14 months. Microsoft Clarity: according to Clarity’s retention policy."),
+    ("보관 기간과 삭제", "How long we keep it"),
+    ("자신의 개인정보를 열람·정정·삭제하거나 처리를 멈춰 달라고 요청할 수 있습니다. 뉴스레터는 메일 아래 링크로 언제든 구독을 취소할 수 있습니다. 아래 연락처로 요청해 주시면 확인 후 지체 없이 처리합니다. 캘리포니아 거주자는 캘리포니아 법에 따른 권리도 같은 방법으로 요청할 수 있습니다.", "You can ask to see, correct, or delete your personal information, or ask us to stop processing it. You can unsubscribe from the newsletter at any time with the link in each email. Send requests to the contact below and we’ll handle them promptly. California residents can make requests under California law the same way."),
+    ("이용자의 권리", "Your rights"),
+    ("이 사이트는 기업과 제품 팀을 위한 서비스입니다. 만 14세 미만(미국은 13세 미만) 아동의 개인정보를 알면서 수집하지 않습니다.", "This site is for companies and product teams. We don’t knowingly collect information from children under 14 (under 13 in the United States)."),
+    ("아동의 개인정보", "Children"),
+    ("<dt>개인정보 보호책임자</dt>", "<dt>Contact</dt>"),
+    ("<dt>방침 변경</dt>", "<dt>Changes</dt>"),
+    ("이 방침을 바꾸면 이 페이지에 새 시행일과 함께 게시합니다.", "If this policy changes, we’ll post the new version here with its effective date."),
+    ("연락처와 변경", "Contact and changes"),
+    ("<h1 id=\"pr-title\">개인정보처리방침</h1>", "<h1 id=\"pr-title\">Privacy Policy</h1>"),
+    ("개인정보처리방침 — Second Context", "Privacy Policy — Second Context"),
+    ("Second Context가 문의·뉴스레터·상담 예약·결제·방문 분석(Google Analytics, Microsoft Clarity)에서 어떤 정보를 왜 처리하는지 안내합니다.", "How Second Context handles information from inquiries, the newsletter, call booking, payments, and analytics (Google Analytics, Microsoft Clarity)."),
+]
+PRIVACY_EXTRA = [
+    ("보내 주신 정보는 답변과 상담 안내에만 쓰며, <a href=\"second-context-privacy.html\">개인정보처리방침</a>에 따라 처리합니다.", "We use what you send only to reply and follow up, as described in our <a href=\"second-context-privacy.html\">Privacy Policy</a>."),
+    ("<a class=\"footer-privacy\" href=\"second-context-privacy.html\">개인정보처리방침</a>", "<a class=\"footer-privacy\" href=\"second-context-privacy.html\">Privacy</a>"),
+]
+
 PATHS = [
     ('href="favicon.ico"', 'href="../favicon.ico"'),
     ('href="assets/', 'href="../assets/'),
@@ -1274,8 +1333,9 @@ PATHS = [
 TABLE = {PAGES[0]: HOME, PAGES[1]: APPROACH, PAGES[2]: CONTACT, PAGES[3]: ABOUT, PAGES[4]: WORK_INDEX}
 TABLE.update({c: [] for c in CASES})
 TABLE.update({p: [] for p in PRICING})
+TABLE.update({p: PRIVACY_PAGES for p in PRIVACY})
 # 이전 사례 페이지 표(WORK: 데모 문구)는 이제 사례 페이지들이 나눠 쓴다. 사례 공통 표와 함께 페이지에 있는 문구만 적용
-SHARED = CASE_TEXT + WORK + CASE_PAGES + PRICING_PAGES + PRICING_EXTRA
+SHARED = CASE_TEXT + WORK + CASE_PAGES + PRICING_PAGES + PRICING_EXTRA + PRIVACY_EXTRA
 KEEP = re.compile(r'<!--i18n:keep-->.*?<!--/i18n:keep-->', re.S)  # 비교 자료처럼 두 언어에서 그대로 두는 부분
 
 for page in PAGES:
@@ -1292,7 +1352,7 @@ for page in PAGES:
         e = e.replace(k, f'@@KEEP{i}@@', 1)
     # 사례 문구는 이 페이지에 있는 것만 페이지 표에 더한다 (홈 요약·사례 상세가 같은 번역을 공유)
     # 서비스·가격 문구 중 짧은 것(8자 미만)은 그 세 페이지에만 적용한다(다른 페이지의 긴 문장 일부를 바꾸지 않게)
-    shared = SHARED if page in PRICING else CASE_TEXT + WORK + CASE_PAGES + PRICING_EXTRA + [(ko, en) for ko, en in PRICING_PAGES if len(ko) >= 8]
+    shared = SHARED if page in PRICING else CASE_TEXT + WORK + CASE_PAGES + PRICING_EXTRA + PRIVACY_EXTRA + [(ko, en) for ko, en in PRICING_PAGES if len(ko) >= 8]
     table = TABLE[page] + [(ko, en) for ko, en in shared if ko in s and ko not in dict(TABLE[page])]
     # 홈 #contact에는 문의 페이지와 같은 문의 폼이 있다: 문의 페이지 번역 중 홈에 있는 문구만 더한다
     if page == PAGES[0]:

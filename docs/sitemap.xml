@@ -144,4 +144,16 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://second-context.com/en/second-context-ux-review.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://second-context.com/second-context-ux-review.html"/>
   </url>
+  <url>
+    <loc>https://second-context.com/second-context-privacy.html</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://second-context.com/second-context-privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://second-context.com/en/second-context-privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://second-context.com/second-context-privacy.html"/>
+  </url>
+  <url>
+    <loc>https://second-context.com/en/second-context-privacy.html</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://second-context.com/second-context-privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://second-context.com/en/second-context-privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://second-context.com/second-context-privacy.html"/>
+  </url>
 </urlset>

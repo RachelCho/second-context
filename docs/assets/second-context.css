@@ -866,10 +866,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(-
 .about-body p + p{margin-top:var(--gap-para)}
 .about-text > .pill{margin-top:var(--s5)}
 .stat-rows{list-style:none;margin-top:var(--s6);border-top:1px solid var(--line)}
-.stat-rows li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end;gap:var(--s3);padding:var(--s4) 0;border-bottom:1px solid var(--line)}
+.stat-rows li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:var(--s3);padding:var(--s4) 0;border-bottom:1px solid var(--line)}
 .stat-rows .stat-value{color:#fff;font-size:clamp(64px,8vw,128px);font-weight:400;line-height:.9;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
 .stat-rows .stat-num{display:inline-block;text-align:right} /* 카운트 중에도 숫자가 + 바로 옆에 붙도록 */
-.stat-rows .stat-label{padding-bottom:var(--s1);font-size:16px;line-height:var(--lh-small)}
+.stat-rows .stat-label{font-size:16px;line-height:var(--lh-small)}
 .about-photo{margin:0}
 .about-photo img{width:100%;height:auto;border-radius:var(--radius-card)} /* 원본 비율 그대로, 얼굴을 자르지 않는다 */
 .about-photo figcaption{margin-top:var(--s3);font-size:15px;line-height:1.6}
@@ -1003,7 +1003,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(-
   .cap-media{padding:var(--s3)}
   .cap-photo{padding:0} /* 사진·제품 이미지는 모바일에서도 카드 끝까지 */
   .cap-panel{padding:var(--s3) var(--s3) var(--s4)}
-  .stat-rows li{grid-template-columns:1fr;gap:var(--s1)}
+  .stat-rows li{grid-template-columns:1fr;align-items:start;gap:var(--s1)}
   .footer-links{grid-template-columns:1fr}
   .num-circle{width:52px;height:52px}
 }
@@ -2278,6 +2278,8 @@ html[lang="ko"] .pr-card-desc{word-break:keep-all}
 .scs-ctrl{display:none}
 .scs.is-ready .scs-ctrl{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:var(--s3);margin-top:var(--s4)}
 .scs.is-locked .scs-ctrl{display:none}
+.scs-ctrl{transition:opacity .3s ease-out .1s}
+.scs:has(.scs-list.sc-reveal:not(.is-in)) .scs-ctrl{opacity:0} /* 차례 등장 중이면 카드가 뜬 뒤 컨트롤 */
 .scs-progress{position:relative;height:2px;overflow:hidden;border-radius:2px}
 .scs-progress::before{content:"";position:absolute;inset:0;background:currentColor;opacity:.2}
 .scs-progress span{position:absolute;inset:0;background:currentColor;transform-origin:left;transform:scaleX(0);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
@@ -2302,3 +2304,10 @@ html[lang="ko"] .pr-card-desc{word-break:keep-all}
 .pr-track.swiper > .swiper-wrapper{align-items:flex-start}
 .pr-track.swiper .pr-panel{width:min(86%, 980px);flex-shrink:0}
 @media(prefers-reduced-motion:reduce){.scs-progress span{transition:none}}
+
+/* 개인정보처리방침(2026-12-09): 푸터 저작권 옆 링크, 문의 폼 아래 안내, 정책 본문 문단 */
+.footer-copy .footer-privacy{display:inline-block;padding:12px 0;color:inherit;text-decoration:underline;text-underline-offset:3px}
+.form-privacy{margin-top:var(--s3)}
+.form-privacy a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.pr-intro{max-width:var(--measure,720px);margin-top:var(--s4);font-size:var(--fs-body);line-height:var(--lh-body)}
+.pr-intro + .pr-facts{margin-top:var(--s5)}

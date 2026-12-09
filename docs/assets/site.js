@@ -156,16 +156,42 @@
       var revealIo = new IntersectionObserver(function (entries) {
         entries.forEach(function (en) {
           if (!en.isIntersecting && en.boundingClientRect.top > 0) return;
-          en.target.classList.add('is-in');
+          (en.target._rvMembers || [en.target]).forEach(function (m) { m.classList.add('is-in'); });
           revealIo.unobserve(en.target);
         });
       }, { rootMargin: '0px 0px -8% 0px' });
+      // 차례 등장(2026-12-09 사용자 요청: What we do를 라벨 → 제목 → 설명 → 서비스마다 번호 → 제목 → 설명 → 사례 순으로 0.15초 간격).
+      // 묶음(container)이 화면에 들어오면 안의 요소(members)가 0.15초씩 늦게 떠오른다. 등장이 끝나면 지연을 지워 다른 전환에 남지 않게 한다
+      var STEP = 0.15;
+      function stagger(container, members) {
+        members = Array.prototype.filter.call(members, Boolean);
+        if (container.getBoundingClientRect().top < window.innerHeight) return;
+        members.forEach(function (m, i) {
+          m.classList.add('sc-reveal');
+          if (!i) return;
+          m.style.transitionDelay = (i * STEP).toFixed(2) + 's';
+          m.addEventListener('transitionend', function done(e) {
+            if (e.target !== m || !m.classList.contains('is-in')) return; // 숨겨질 때가 아니라 떠오른 뒤에만
+            m.style.transitionDelay = '';
+            m.removeEventListener('transitionend', done);
+          });
+        });
+        container._rvMembers = members;
+        revealIo.observe(container);
+      }
       var blocks = [];
       Array.prototype.forEach.call(document.querySelectorAll('main section:not(.sc-hero):not(.cs-hero):not(.hero-full):not(.page-intro) > .wrap > *'), function (b) {
         // 사례 페이지 본문은 한 덩어리가 길어서 데모 화면과 항목(dt·dd)별로 나눠 떠오르게 한다
         if (b.classList.contains('case-body')) blocks.push.apply(blocks, b.querySelectorAll('.case-facts > *, .case-demo'));
-        // What we do(2026-11-16): 서비스 블록마다 따로
-        else if (b.classList.contains('wwd-list')) blocks.push.apply(blocks, b.children);
+        // What we do(2026-11-16): 서비스 블록마다 따로. 2026-12-09: 블록 안에서도 번호 → 제목 → 설명 → 사례 차례로
+        else if (b.classList.contains('wwd-list')) {
+          Array.prototype.forEach.call(b.children, function (li) {
+            var body = li.querySelector('.wwd-body');
+            stagger(li, [li.querySelector('.num-circle')].concat(body ? Array.prototype.slice.call(body.children) : []));
+          });
+        }
+        // What we do 머리말: 라벨 → 제목 → 설명
+        else if (b.classList.contains('sc-head') && b.closest('#services')) stagger(b, b.children);
         else blocks.push(b);
       });
       blocks.forEach(function (b) {

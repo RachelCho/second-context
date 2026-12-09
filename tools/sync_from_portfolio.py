@@ -33,6 +33,8 @@ PAGES = {
     "second-context-services.html": "second-context-services.html",
     "second-context-ux-review.html": "second-context-ux-review.html",
     "second-context-booking-policy.html": "second-context-booking-policy.html",
+    # 개인정보처리방침(2026-12-09)
+    "second-context-privacy.html": "second-context-privacy.html",
 }
 KEEP = {"assets/lang.js"}  # 운영 전용판 유지
 
