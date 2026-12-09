@@ -1242,6 +1242,21 @@ PRICING_PAGES = [
     ('통화 후 2영업일 이내 서면 요약(초안 조건)', 'A written summary within 2 business days after the call (draft terms)'),
     ('자료와 범위 확정 후 약 1~2주, 결과 설명 통화 60분', 'About 1–2 weeks after materials and scope are confirmed, plus a 60-minute walkthrough call'),
     ('결과물 전달', 'Deliverables'),
+    # 예약·취소·자료 처리 안내 일반 문구(2026-12-09: 확정 필요 표시 제거)
+    ('Second Context 상담·리뷰의 예약 방법, 결제, 일정 변경·취소·환불, 자료 공유와 처리 안내.', 'How booking, payment, rescheduling, cancellation, refunds, and shared materials work for Second Context calls and reviews.'),
+    ('상담과 리뷰를 신청하기 전에 예약, 결제, 일정 변경·취소, 자료 처리 방식을 확인해 주세요. 궁금한 점은 결제 전에 언제든 문의해 주세요.', 'Please review how booking, payment, rescheduling, cancellation, and materials work before you apply. If anything is unclear, ask us before you pay.'),
+    ('<dt>일정 변경</dt>', '<dt>Rescheduling</dt>'),
+    ('예약한 시간에 참석하기 어려우면 가능한 한 빨리 이메일로 알려 주세요. 다른 일정을 함께 정합니다.', 'If you can’t make your booked time, email us as soon as you can and we’ll find another time together.'),
+    ('<dt>취소와 환불</dt>', '<dt>Cancellation and refunds</dt>'),
+    ('취소와 환불은 결제 금액, 취소 시점, 이미 진행한 작업을 바탕으로 개별 안내드립니다. 결제 전에 궁금한 점은 문의해 주세요.', 'For cancellations and refunds, we’ll explain the options individually based on what you paid, when you cancel, and the work already done. Ask us before you pay if you have questions.'),
+    ('<dt>예약 시간에 참석하지 못한 경우</dt>', '<dt>If you miss the session</dt>'),
+    ('연락 없이 참석하지 못하셨다면, 이후 진행 방법을 이메일로 안내드립니다.', 'If you miss the session without notice, we’ll email you about next steps.'),
+    ('<dt>연락처</dt>', '<dt>Contact</dt>'),
+    ('세션 녹화는 기본 제공에 포함되지 않습니다. 녹화가 필요하면 세션 전에 요청해 주세요.', 'Session recording isn’t included by default. If you need a recording, ask before the session.'),
+    ('공유받은 자료는 상담과 결과물 작성에만 씁니다. 작업이 끝난 뒤 요청하시면 지체 없이 삭제합니다. 개인정보는 <a href="second-context-privacy.html">개인정보처리방침</a>에 따라 처리합니다.', 'We use shared materials only for the session and your deliverables, and delete them promptly on request once the work is done. Personal information is handled as described in our <a href="second-context-privacy.html">Privacy Policy</a>.'),
+    ('고객 자료와 결과물을 홍보나 포트폴리오에 쓸 권한은 자동으로 생기지 않습니다. 사용하려면 먼저 서면으로 동의를 받습니다.', 'No permission to use your materials or deliverables in marketing or a portfolio is granted automatically. We ask for your written consent first.'),
+    ('통화 후 2영업일 이내 서면 요약', 'A written summary within 2 business days after the call'),
+    ('<a href="second-context-booking-policy.html">예약·취소·자료 처리 안내</a>에서 확인하실 수 있습니다. 개별 상황은 결제 전에 문의해 주세요.', 'See <a href="second-context-booking-policy.html">Booking, cancellation, and materials</a>. For your specific situation, ask us before you pay.'),
 ]
 
 # 문의 폼 문의 유형·상담 언어, 홈·Approach·사례의 서비스·가격 링크(2026-11-16)
