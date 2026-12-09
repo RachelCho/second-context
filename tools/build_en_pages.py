@@ -91,7 +91,7 @@ def footer_lang(page, cur):
     return lang_nav(page, cur).replace('<nav class="lang"', '<nav class="lang lang-footer"', 1).replace('\n    ', '\n      ').replace('    <nav', '      <nav', 1)
 
 
-GTM_ID = "GTM-MMWQK85D"
+GTM_ID = "GTM-KF6QH9VD"
 GTM_HEAD = ("<!-- Google Tag Manager -->\n"
             "<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':\n"
             "new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],\n"
