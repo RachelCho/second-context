@@ -175,7 +175,7 @@ HOME = [
     # 2026-11-10 2차: 선택 이유 · 서비스 · 진행 방식 · 문의 섹션 (이전 홈의 검증된 문구를 다시 쓴다)
     ('제품과 사람, 비즈니스를 함께 이해합니다.', 'We understand products, people, and business—together.'),
     ('번역만으로는 제품이 현지에서 쓰이지 않습니다. 같은 제품도 시장과 사용자가 달라지면 일하는 방식, 제품을 이해하는 방식, 신뢰를 판단하는 기준이 함께 달라지고, 한국 시장에 맞춰 제품을 만들어 온 팀은 이 차이를 내부에서 발견하기 어렵습니다.', 'Translation alone won’t get your product used in a new market. When the market and users change, how people work, how they make sense of a product, and how they judge trust all shift too—and teams that built for the Korean market often find these differences hard to see from the inside.'),
-    ('좋은 판단이 팀의 실행으로 이어지도록.', 'So good decisions turn into team action.'),
+    ('좋은 판단이 팀의 <span class="diff-accent">실행</span>으로 이어지도록.', 'So good decisions turn into team <span class="diff-accent">action</span>.'),
     ('디자인은 화면을 만드는 데서 끝나지 않습니다. 설계 의도와 우선순위를 팀이 이해할 수 있는 말로 설명하고, 다음에 무엇을 할지 함께 정합니다.', 'Design doesn’t end with screens. We explain design intent and priorities in language the whole team can use, and decide together what happens next.'),
     ('<p>사용자 영향·사업 중요도·구현 난이도로 우선순위의 이유를 설명합니다.</p>', '<p>Explain the reasons behind priorities using user impact, business importance, and implementation effort.</p>'),
     ('<p>디자인 의도와 요구사항, 예외 상황을 개발 전에 정리합니다.</p>', '<p>Document design intent, requirements, and edge cases before development.</p>'),

@@ -936,11 +936,13 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(-
 .footer-copy{font-size:14px}
 
 /* 홈 섹션(2026-11-10 2차): 선택 이유 · 서비스 · 진행 방식 · 문의 */
-.diff{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--gap-split);margin-top:var(--s7);padding-top:var(--s6);border-top:1px solid var(--line)}
+.diff{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--gap-split);margin-top:var(--s7);padding-top:var(--s7);border-top:1px solid var(--line)} /* 위아래 여백을 아래 .why-about(96·96)과 같게 */
 .diff-title{font-size:clamp(26px,2.8vw,40px);line-height:1.15}
+.diff-accent{color:var(--orange)} /* 제목 속 핵심어 브랜드 오렌지 강조 */
+.sc-dark .diff-lead{color:#CCCCCC} /* 2026-12-09 요청: 본문보다 조금 밝게. 배경 #1B1419 대비 약 11:1 */
 .diff-lead{max-width:32em;margin-top:var(--s3);font-size:17px;line-height:var(--lh-body)}
 .diff-list{list-style:none;border-top:1px solid var(--line)}
-.diff-list li{display:flex;align-items:center;gap:var(--s3);padding:var(--s3) 0;border-bottom:1px solid var(--line);color:#fff;font-size:clamp(18px,1.6vw,22px);line-height:1.45}
+.diff-list li{display:flex;align-items:center;gap:var(--s5);padding:var(--s3) 0;border-bottom:1px solid var(--line);color:#fff;font-size:clamp(18px,1.6vw,22px);line-height:1.45}
 .why-about{margin-top:var(--s7);padding-top:var(--s7);border-top:1px solid var(--line)}
 .proof-rows{margin-top:var(--s7);padding-top:var(--s6);border-top:1px solid var(--line)}
 .proof-rows .row-list{margin-top:var(--s5)}
@@ -966,6 +968,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(-
 }
 @media(max-width:900px){
   .diff{grid-template-columns:1fr;gap:var(--s4)}
+  .diff-list li{gap:var(--s3)}
   .svc-grid{grid-template-columns:1fr}
   .svc-tile{min-height:0}
 }
