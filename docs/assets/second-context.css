@@ -1498,7 +1498,8 @@ html[lang="ko"] .story-desc{word-break:keep-all}
   .story-grid--one .story-card{aspect-ratio:3/2}
 }
 @media(max-width:900px){
-  .wwd{grid-template-columns:1fr;gap:var(--s3)}
+  /* minmax(0,1fr): 1fr(=minmax(auto,1fr))이면 Swiper 사례 카드의 최소 폭만큼 열이 늘어나 모바일 카드가 화면 밖으로 커졌다(2026-12-18 수정) */
+  .wwd{grid-template-columns:minmax(0,1fr);gap:var(--s3)}
   .wwd .num-circle{width:56px;height:56px;font-size:16px}
 }
 @media(max-width:767px){
@@ -2272,7 +2273,9 @@ html[lang="ko"] .pr-card-desc{word-break:keep-all}
 /* ===== Swiper 슬라이더(2026-12-09, assets/sc-swiper.js) =====
    사례 카드·Why Us 사진·Approach 가치 카드를 Swiper로 넘긴다. JS·CDN이 없으면 원래 그리드 그대로.
    컨트롤 = 진행 막대 | 번호(01 / 02) | 이전·다음. 색은 글자색(currentColor)을 따라 밝은·어두운 섹션 모두에 맞춘다 */
-.scs{position:relative}
+.scs{position:relative;min-width:0;max-width:100%}
+.scs .scs-box{min-width:0;max-width:100%}
+.wwd-body{min-width:0}
 .scs .scs-list{display:flex;gap:0;grid-template-columns:none;align-items:stretch;list-style:none}
 .scs .scs-list > .swiper-slide{height:auto;min-width:0}
 .scs-ctrl{display:none}
