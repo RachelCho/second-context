@@ -1407,3 +1407,7 @@ p404 = os.path.join(R, '404.html')
 if os.path.exists(p404):
     s404 = add_gtm(open(p404, encoding='utf-8').read())
     open(p404, 'w', encoding='utf-8').write(s404)
+
+# CSS·JS 주소에 파일 내용 해시(?v=)를 붙여 배포 직후에도 새 파일을 받게 한다(2026-12-18, tools/add_asset_versions.py)
+import subprocess, sys
+subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'add_asset_versions.py'), R], check=True)
