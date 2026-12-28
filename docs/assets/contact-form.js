@@ -33,6 +33,14 @@
         copyStatus.textContent = C.ok;
       }, showFallback);
     });
+    // 2026-12-28: 이메일 주소 링크(mailto)도 누르면 복사한다. 메일 앱이 설정되지 않은 컴퓨터(회사 노트북, 웹 Gmail만 쓰는 경우)에서
+    // mailto는 아무 일도 일어나지 않아서. 자바스크립트가 없으면 링크는 그대로 mailto로 동작한다
+    document.querySelectorAll('a.email-link[href^="mailto:"]').forEach(function (link) {
+      link.addEventListener('click', function (e) {
+        e.preventDefault();
+        copyBtn.click();
+      });
+    });
   }
 
   /* ---------- 문의 폼 ---------- */
